@@ -17,9 +17,17 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/accounts.css">
 <link rel="stylesheet" href="/assets/home.css">
+<link rel="stylesheet" href="/assets/aquarium.css">
 <link rel="stylesheet" href="/assets/pages.css">
 </head>
-<body>
+<body class="aquarium">
+<div class="tank" aria-hidden="true">
+  <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="/assets/video/hog-3d-poster.jpg" width="960" height="550">
+    <source src="/assets/video/hog-3d.mp4" type="video/mp4">
+  </video>
+  <div class="bubbles"><span style="--x:43%;--s:10px;--d:15s;--w:-1s"></span><span style="--x:11%;--s:26px;--d:17s;--w:-3s"></span><span style="--x:48%;--s:18px;--d:9s;--w:-16s"></span><span style="--x:29%;--s:8px;--d:10s;--w:-13s"></span><span style="--x:55%;--s:8px;--d:12s;--w:-2s"></span><span style="--x:72%;--s:14px;--d:9s;--w:-3s"></span><span style="--x:30%;--s:22px;--d:9s;--w:-12s"></span><span style="--x:8%;--s:10px;--d:9s;--w:-4s"></span><span style="--x:39%;--s:14px;--d:11s;--w:-3s"></span><span style="--x:75%;--s:12px;--d:17s;--w:-5s"></span><span style="--x:15%;--s:18px;--d:12s;--w:-11s"></span><span style="--x:14%;--s:18px;--d:10s;--w:-1s"></span><span style="--x:81%;--s:10px;--d:16s;--w:-13s"></span><span style="--x:42%;--s:14px;--d:16s;--w:-11s"></span><span style="--x:40%;--s:10px;--d:11s;--w:-7s"></span><span style="--x:12%;--s:18px;--d:13s;--w:-16s"></span></div>
+</div>
+<button class="hero-video-btn tank-btn" id="hero-video-btn" type="button" aria-label="Pause the background video" aria-pressed="false">Pause</button>
 
 <header class="site-header">
   <div class="wrap">
@@ -49,12 +57,6 @@
         </div>
         <p class="hello" data-member-only hidden>Welcome back! Pick something below.</p>
       </div>
-      <div class="hero-hog"><div class="hero-video-wrap">
-        <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="auto" poster="/assets/video/hog-3d-poster.jpg" aria-label="Hog the Hedgehog snorkelling under the sea with a whale shark, a whale and an X-ray fish" width="960" height="550">
-          <source src="/assets/video/hog-3d.mp4" type="video/mp4">
-        </video>
-        <button class="hero-video-btn" id="hero-video-btn" type="button" aria-label="Pause the video" aria-pressed="false">Pause</button>
-      </div></div>
     </div>
   </section>
 
@@ -196,7 +198,7 @@
 <script>
 (function () {
   var v = document.getElementById('hero-video'), b = document.getElementById('hero-video-btn'); if (!v || !b) return;
-  function sync() { var paused = v.paused; b.textContent = paused ? 'Play' : 'Pause'; b.setAttribute('aria-label', paused ? 'Play the video' : 'Pause the video'); b.setAttribute('aria-pressed', String(paused)); }
+  function sync() { var paused = v.paused; b.textContent = paused ? 'Play' : 'Pause'; b.setAttribute('aria-label', paused ? 'Play the background video' : 'Pause the background video'); b.setAttribute('aria-pressed', String(paused)); var t = document.querySelector('.tank'); if (t) t.classList.toggle('paused', paused); }
   b.addEventListener('click', function () { if (v.paused) { v.play().catch(function () {}); } else { v.pause(); } });
   v.addEventListener('play', sync); v.addEventListener('pause', sync);
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
