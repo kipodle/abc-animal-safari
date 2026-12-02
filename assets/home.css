@@ -2,7 +2,7 @@
 
 /* ---------- welcome ---------- */
 .welcome{ padding-block:18px 6px; }
-.welcome .wrap{ display:grid; grid-template-columns:.8fr 1.2fr; gap:18px; align-items:center; }
+.welcome .wrap{ display:grid; grid-template-columns:.85fr 1.15fr; gap:18px; align-items:center; }
 .welcome h1{ font-family:"Baloo 2",sans-serif; font-weight:800; font-size:clamp(1.8rem, 4.8vw, 2.8rem); line-height:1.06; margin:0 0 8px; color:var(--green-deep); text-wrap:balance; }
 .welcome h1 .accent{ color:var(--coral); }
 .welcome .lead{ margin:0 0 14px; font-size:1.05rem; font-weight:700; color:var(--ink-soft); max-width:36em; }
@@ -10,9 +10,9 @@
 .welcome .cta[hidden]{ display:none; }
 .welcome .hello{ margin:0; font-weight:800; font-size:1.05rem; color:var(--green-deep); }
 .hero-hog{ position:relative; display:flex; justify-content:center; align-items:center; order:-1; }
-.hero-video-wrap{ position:relative; display:inline-block; line-height:0; }
+.hero-video-wrap{ position:relative; display:block; width:100%; max-width:640px; line-height:0; }
 .hero-video{
-  width:clamp(220px, 28vw, 330px); aspect-ratio:3/4; height:auto; display:block; object-fit:cover; background:#fff;
+  width:100%; aspect-ratio:960/550; height:auto; display:block; object-fit:cover; background:#fff;
   border-radius:28px; border:3px solid var(--card-edge); box-shadow:0 8px 0 var(--card-edge);
 }
 .hero-video-btn{
@@ -91,7 +91,6 @@ a.item:hover{ border-color:var(--green); }
   .welcome .wrap{ grid-template-columns:1fr; }
   .hero-hog{ justify-content:flex-start; order:-1; }
   .hero-hog{ justify-content:flex-start; }
-  .hero-video{ width:clamp(170px, 46vw, 260px); }
 }
 /* iPad portrait: still three columns, with slimmer tiles */
 @media (min-width:721px) and (max-width:900px){
@@ -115,7 +114,6 @@ a.item:hover{ border-color:var(--green); }
 @media (max-width:560px){
   .welcome{ padding-block:12px 4px; }
   .welcome .lead{ font-size:.98rem; }
-  .hero-video{ width:min(62vw, 230px); }
   .hub{ gap:14px; }
   .tile{ padding:14px 16px 16px; gap:8px; border-radius:24px; }
   .tile-head{ min-height:0; }
